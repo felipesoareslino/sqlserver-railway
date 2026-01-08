@@ -1,0 +1,31 @@
+{
+  "build": {
+    "dockerfilePath": "./Dockerfile"
+  },
+  "deploy": {
+    "restartPolicyType": "always"
+  },
+  "service": {
+    "name": "sqlserver",
+    "ports": [
+      {
+        "port": 1433,
+        "protocol": "tcp"
+      }
+    ],
+    "envs": [
+      {
+        "key": "ACCEPT_EULA",
+        "value": "Y"
+      },
+      {
+        "key": "SA_PASSWORD",
+        "value": "SenhaForte123!"
+      },
+      {
+        "key": "MSSQL_PID",
+        "value": "Developer"
+      }
+    ]
+  }
+}
